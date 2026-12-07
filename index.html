@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+content="width=device-width,initial-scale=1.0">
+<title>Saját portfólióm</title>
+<style>
+    body {
+        background-color: #101827;
+        color :white;
+        font-family: Arial,sans-serif;
+        text-align: center;
+        margin:0;
+    }
+
+    header {
+        background-color: #1e293b;
+        padding: 40px;
+    }
+
+    h1{
+        color:#38bdf8;
+    }
+
+    section{
+        padding: 30px;
+    }
+
+    .card{
+        background-color: #1e293b;
+        padding: 25px;
+        margin: 20px auto;
+        max-width: 600px;
+        border-radius: 15px;
+    }
+    .monitor { max-width: 900px; margin: 0 auto; }
+    .monitor button { background: #38bdf8; color: #101827; border: 0; border-radius: 8px; padding: 12px 20px; font-size: 16px; font-weight: bold; cursor: pointer; margin: 5px; }
+    .monitor button:disabled { opacity: .5; cursor: default; }
+    .readings { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .reading { flex: 1 1 170px; background: #1e293b; padding: 16px; border-radius: 12px; }
+    .reading strong { display: block; font-size: 30px; margin: 10px 0; }
+    .chart { background: #1e293b; border-radius: 12px; margin: 16px 0; padding: 12px; }
+    .chart svg { width: 100%; height: auto; display: block; }
+    #status { min-height: 1.5em; }
+</style>
+</head>
+<body>
+    <header>
+        <h1>Udvozollek a weboldalamon!</h1>
+        <p>Szemelyes oneletrajz es szakmai portfolio</p>
+    </header>
+
+    <section>
+        <h2>Rolam</h2>
+        <p>Automatizalas szakos egyetemista hallgato vagyok.</p>
+    </section>
+
+    <section>
+        <h2>Szakmai ismereteim</h2>
+        <div class="card">
+            <h3>Programozas</h3>
+            <p>Python,C++,MATLAB</p>
+        </div>
+
+        <div class="card">
+            <h3>Elektrika</h3>
+            <p>Altium Designer, Nyaktervezes</p>
+        </div>
+    </section>
+
+    <section class="monitor">
+        <h2>Projektjeim – Hőmérséklet- és páratartalom-monitor</h2>
+        <p>Szimuláció – véletlenszerű tesztadatok, nem valódi érzékelőadatok.</p>
+        <button id="start" type="button">Szimuláció indítása</button>
+        <button id="stop" type="button" disabled>Leállítás</button>
+        <p id="status" role="status">A mérés még nem indult el.</p>
+        <div class="readings">
+            <div class="reading">Hőmérséklet<strong id="temperature">—</strong></div>
+            <div class="reading">Relatív páratartalom<strong id="humidity">—</strong></div>
+            <div class="reading">Mérési időpont<strong id="timestamp" style="font-size:24px">—</strong></div>
+        </div>
+        <div class="chart"><h3>Hőmérséklet alakulása (°C)</h3><svg id="temperature-chart" viewBox="0 0 760 280" role="img" aria-label="Hőmérséklet-diagram"></svg></div>
+        <div class="chart"><h3>Relatív páratartalom alakulása (%)</h3><svg id="humidity-chart" viewBox="0 0 760 280" role="img" aria-label="Páratartalom-diagram"></svg></div>
+    </section>
+
+    <section>
+        <h2>Kapcsolat</h2>
+        <p>Elerhetosegeim hamarosan.</p>
+    </section>
+    <script src="/static/monitor.js" defer></script>
+</body>
+</html>
